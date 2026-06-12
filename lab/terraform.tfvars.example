@@ -1,0 +1,42 @@
+# Oracle XStream CDC Lab Configuration
+# Copy this file to terraform.tfvars and fill in your values
+
+# ========================================
+# Required: Your Details
+# ========================================
+ssh_key_name = "my-aws-keypair"      # Your AWS key pair name (without .pem)
+my_ip        = "1.2.3.4/32"          # Your public IP (find at: curl ifconfig.me)
+owner_email  = "your.email@company.com"
+
+# ========================================
+# Confluent Cloud Credentials
+# ========================================
+# Get these from: https://confluent.cloud/settings/api-keys
+# Or set as environment variables:
+#   export TF_VAR_confluent_cloud_api_key="your-key"
+#   export TF_VAR_confluent_cloud_api_secret="your-secret"
+
+confluent_cloud_api_key    = "XXXXXXXXXXXXXXXX"
+confluent_cloud_api_secret = "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+
+# ========================================
+# Optional: Customize Your Lab
+# ========================================
+
+# AWS Region
+aws_region = "us-east-1"
+
+# EC2 instance type for Oracle
+# Options: t2.xlarge (4 vCPU, 16GB - ~$0.19/hr), m6i.xlarge (4 vCPU, 16GB - ~$0.19/hr)
+instance_type = "t2.xlarge"
+
+# Oracle version
+# Options: "21c" (Oracle 21c Express Edition) or "23ai" (Oracle 23ai Free)
+oracle_version = "21c"
+
+# Confluent Cloud cluster type
+# Options: "BASIC" (~$0.11/hr), "STANDARD" (~$0.40/hr)
+cluster_type = "BASIC"
+
+# Lab environment name
+environment_name = "oracle-cdc-lab"
