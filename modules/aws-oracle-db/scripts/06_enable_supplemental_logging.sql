@@ -1,0 +1,21 @@
+-- Enable Supplemental Logging on all CDC tables
+-- This is required for XStream to capture all column values
+
+CONNECT sys/{{SYS_PASSWORD}}@{{PDB_NAME}} as sysdba
+
+-- Enable supplemental logging on all ORDERMGMT tables
+ALTER TABLE ordermgmt.customers ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.orders ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.order_items ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.products ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.employees ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.inventories ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.product_categories ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.contacts ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.notes ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.warehouses ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.locations ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.countries ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+ALTER TABLE ordermgmt.regions ADD SUPPLEMENTAL LOG DATA (ALL) COLUMNS;
+
+EXIT;

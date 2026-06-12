@@ -1,0 +1,81 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.tfplan
+
+# Terraform variable files (may contain sensitive data)
+*.tfvars
+!*.tfvars.example
+!examples/**/*.tfvars
+
+# Environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+
+# Secrets and credentials
+**/secrets/*
+**/*secret*
+**/*password*
+**/*credentials*
+.accounts
+.ccloud_env
+.aws_env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+*.out
+
+# Backup files
+*.backup
+*.bak
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test artifacts
+test-results/
+coverage/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS specific
+Thumbs.db
+.Trash-*

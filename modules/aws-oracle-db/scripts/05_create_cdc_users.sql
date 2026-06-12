@@ -1,0 +1,55 @@
+-- Create CDC Users for Oracle XStream
+-- This script creates C##GGADMIN and C##CFLTUSER with idempotency
+
+ALTER SESSION SET CONTAINER = CDB$ROOT;
+
+-- Create C##GGADMIN user (XStream admin)
+BEGIN
+  EXECUTE IMMEDIATE 'CREATE USER c##ggadmin IDENTIFIED BY "{{GGADMIN_PASSWORD}}" DEFAULT TABLESPACE users QUOTA UNLIMITED ON users CONTAINER=ALL';
+EXCEPTION
+  WHEN OTHERS THEN
+    IF SQLCODE = -1920 THEN
+      -- User exists, unlock and reset password
+      EXECUTE IMMEDIATE 'ALTER USER c##ggadmin IDENTIFIED BY "{{GGADMIN_PASSWORD}}" ACCOUNT UNLOCK CONTAINER=ALL';
+    ELSE
+      RAISE;
+    END IF;
+END;
+/
+
+-- Grant privileges to C##GGADMIN
+GRANT CREATE SESSION, SET CONTAINER TO c##ggadmin CONTAINER=ALL;
+GRANT SELECT_CATALOG_ROLE TO c##ggadmin CONTAINER=ALL;
+GRANT DBA TO c##ggadmin CONTAINER=ALL;
+
+-- Grant XStream admin privilege
+BEGIN
+   DBMS_XSTREAM_AUTH.GRANT_ADMIN_PRIVILEGE(
+      grantee                 => 'C##GGADMIN',
+      privilege_type          => 'CAPTURE',
+      grant_select_privileges => TRUE,
+      container               => 'ALL');
+END;
+/
+
+-- Create C##CFLTUSER user (connector connect user)
+BEGIN
+  EXECUTE IMMEDIATE 'CREATE USER c##cfltuser IDENTIFIED BY "{{GGADMIN_PASSWORD}}" DEFAULT TABLESPACE users QUOTA UNLIMITED ON users CONTAINER=ALL';
+EXCEPTION
+  WHEN OTHERS THEN
+    IF SQLCODE = -1920 THEN
+      EXECUTE IMMEDIATE 'ALTER USER c##cfltuser IDENTIFIED BY "{{GGADMIN_PASSWORD}}" ACCOUNT UNLOCK CONTAINER=ALL';
+    ELSE
+      RAISE;
+    END IF;
+END;
+/
+
+-- Grant privileges to C##CFLTUSER
+GRANT CREATE SESSION, SET CONTAINER TO c##cfltuser CONTAINER=ALL;
+GRANT SELECT_CATALOG_ROLE TO c##cfltuser CONTAINER=ALL;
+GRANT FLASHBACK ANY TABLE TO c##cfltuser CONTAINER=ALL;
+GRANT SELECT ANY TABLE TO c##cfltuser CONTAINER=ALL;
+GRANT LOCK ANY TABLE TO c##cfltuser CONTAINER=ALL;
+
+EXIT;
